@@ -1,0 +1,610 @@
+/* ============================================================================
+   ACAMMS - Responsive Design
+   Mobile-First Approach
+   ============================================================================ */
+
+/* ============================================================================
+   MOBILE DEVICES (320px - 768px)
+   ============================================================================ */
+
+@media (max-width: 768px) {
+    /* Typography */
+    h1 { font-size: 1.75rem; }
+    h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.25rem; }
+
+    /* Navigation */
+    .nav-container {
+        padding: 1rem;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--light);
+        gap: 0;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        padding: 1rem 0;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .nav-link {
+        padding: 0.75rem 1.5rem;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    /* Hero Section */
+    .hero {
+        padding: 3rem 1.5rem;
+        min-height: 350px;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    /* Stats */
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .feature-card {
+        padding: 1.5rem;
+    }
+
+    /* Services */
+    .services-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    /* Forms */
+    .form-wrapper {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .form-steps {
+        flex-wrap: wrap;
+    }
+
+    .step {
+        flex: 1;
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .step-label {
+        display: none;
+    }
+
+    .form-main {
+        padding: 1.5rem;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .form-navigation {
+        flex-direction: column;
+    }
+
+    /* Login */
+    .login-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .login-sidebar {
+        display: none;
+    }
+
+    .login-box {
+        padding: 1.5rem;
+    }
+
+    /* Dashboard */
+    .dashboard-page {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-nav {
+        height: auto;
+        position: static;
+    }
+
+    .nav-menu-dashboard {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+        gap: 0;
+        padding: 0;
+    }
+
+    .nav-item {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.75rem;
+        flex-direction: column;
+        text-align: center;
+        gap: 0.25rem;
+    }
+
+    .nav-item span:last-child {
+        display: none;
+    }
+
+    .dashboard-container {
+        padding: 1rem;
+        height: auto;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .counters-section {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .counter-card {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .counter-card .counter-icon {
+        margin-bottom: 0;
+    }
+
+    .search-section {
+        flex-direction: column;
+    }
+
+    .search-box,
+    .filter-select {
+        width: 100%;
+    }
+
+    .dashboard-tabs {
+        flex-wrap: wrap;
+        gap: 0;
+        border-bottom: none;
+    }
+
+    .tab-btn {
+        flex: 1;
+        border-bottom: 3px solid var(--gray-light);
+        border-radius: 0;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .visitors-table {
+        font-size: 0.85rem;
+    }
+
+    .visitors-table th,
+    .visitors-table td {
+        padding: 0.5rem;
+    }
+
+    .visitors-table .action-buttons {
+        flex-direction: column;
+        gap: 0.25rem;
+    }
+
+    /* Footer */
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .footer-section {
+        text-align: center;
+    }
+}
+
+/* ============================================================================
+   TABLETS (769px - 1024px)
+   ============================================================================ */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    /* Typography */
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+
+    /* Hero */
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    /* Stats */
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+
+    /* Features */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Services */
+    .services-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Forms */
+    .form-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Dashboard */
+    .counters-section {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-item span:last-child {
+        display: none;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
+
+/* ============================================================================
+   DESKTOP (1025px - 1440px)
+   ============================================================================ */
+
+@media (min-width: 1025px) and (max-width: 1440px) {
+    /* Grid layouts - slightly tighter */
+    .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .services-cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .counters-section {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .stats-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* ============================================================================
+   LARGE DESKTOP (1441px+)
+   ============================================================================ */
+
+@media (min-width: 1441px) {
+    /* Increase container max-widths */
+    .nav-container,
+    .container,
+    .form-container,
+    .features-container,
+    .services-container,
+    .announcements-container,
+    .stats-container {
+        max-width: 1600px;
+    }
+
+    /* Space out content more */
+    .features {
+        padding: 5rem 2rem;
+    }
+
+    .services-preview {
+        padding: 5rem 2rem;
+    }
+
+    .announcements {
+        padding: 5rem 2rem;
+    }
+}
+
+/* ============================================================================
+   ULTRA-WIDE (2560px+)
+   ============================================================================ */
+
+@media (min-width: 2560px) {
+    /* Max content width */
+    .nav-container,
+    .container,
+    .form-container,
+    .features-container,
+    .services-container,
+    .announcements-container,
+    .stats-container {
+        max-width: 2000px;
+    }
+
+    /* Increase font sizes */
+    body {
+        font-size: 18px;
+    }
+
+    h1 { font-size: 3.5rem; }
+    h2 { font-size: 2.5rem; }
+    h3 { font-size: 2rem; }
+
+    /* Increase padding */
+    .features, .services-preview, .announcements {
+        padding: 6rem 4rem;
+    }
+
+    /* Larger stats cards */
+    .stat-number {
+        font-size: 3rem;
+    }
+
+    .stat-card {
+        padding: 3rem;
+    }
+
+    /* Hero section */
+    .hero {
+        padding: 8rem 4rem;
+        min-height: 600px;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.5rem;
+    }
+}
+
+/* ============================================================================
+   TOUCH DEVICES
+   ============================================================================ */
+
+@media (hover: none) and (pointer: coarse) {
+    /* Larger touch targets */
+    .btn {
+        padding: 1rem 1.5rem;
+        min-height: 48px;
+    }
+
+    .nav-link {
+        padding: 0.75rem 0;
+    }
+
+    /* Remove hover effects on touch devices */
+    .feature-card:hover {
+        transform: none;
+    }
+
+    .stat-card:hover {
+        transform: none;
+    }
+
+    /* Larger form inputs for touch */
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 1rem;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .tab-btn {
+        padding: 1rem 1.5rem;
+    }
+}
+
+/* ============================================================================
+   LANDSCAPE MODE
+   ============================================================================ */
+
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero {
+        padding: 2rem 1.5rem;
+        min-height: auto;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .hero-buttons {
+        flex-direction: row;
+    }
+
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.25rem; }
+
+    .nav-container {
+        padding: 0.5rem 1rem;
+    }
+}
+
+/* ============================================================================
+   PRINT STYLES
+   ============================================================================ */
+
+@media print {
+    body {
+        background-color: white;
+        color: black;
+    }
+
+    .navbar,
+    .dashboard-nav,
+    .dashboard-footer,
+    .footer,
+    .btn,
+    .search-section,
+    .dashboard-tabs,
+    .nav-menu-dashboard {
+        display: none;
+    }
+
+    .page-header,
+    .form-section,
+    .dashboard-container {
+        box-shadow: none;
+    }
+
+    .visitors-table {
+        width: 100%;
+    }
+
+    .visitors-table th,
+    .visitors-table td {
+        padding: 0.5rem;
+        border: 1px solid #999;
+    }
+
+    @page {
+        margin: 1cm;
+    }
+}
+
+/* ============================================================================
+   REDUCED MOTION
+   ============================================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ============================================================================
+   DARK MODE (Future Support)
+   ============================================================================ */
+
+@media (prefers-color-scheme: dark) {
+    /* Currently not implemented, but ready for future enhancement */
+}
+
+/* ============================================================================
+   HIGH CONTRAST
+   ============================================================================ */
+
+@media (prefers-contrast: more) {
+    :root {
+        --gray: #222;
+        --gray-light: #E0E0E0;
+        --primary-light: #B83A52;
+    }
+
+    .btn {
+        border: 2px solid currentColor;
+    }
+}
+
+/* ============================================================================
+   SMALL SCREENS (320px - 480px)
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    html {
+        font-size: 14px;
+    }
+
+    .nav-container {
+        padding: 0.75rem;
+    }
+
+    .nav-logo span {
+        display: none;
+    }
+
+    .hero {
+        padding: 2rem 1rem;
+        min-height: 280px;
+    }
+
+    .hero-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .section-subtitle {
+        font-size: 1rem;
+    }
+
+    .form-main {
+        padding: 1rem;
+    }
+
+    .counters-section {
+        grid-template-columns: 1fr;
+    }
+
+    .counter-card {
+        flex-direction: row;
+    }
+
+    .counter-card .counter-icon {
+        margin-bottom: 0;
+    }
+
+    .login-logo p {
+        font-size: 0.85rem;
+    }
+
+    .tab-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .visitors-table {
+        font-size: 0.75rem;
+    }
+
+    .visitors-table th,
+    .visitors-table td {
+        padding: 0.4rem 0.2rem;
+    }
+}

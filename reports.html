@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - ACAMMS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <nav class="dashboard-nav">
+        <div class="nav-top">
+            <div class="nav-logo">
+                <img src="assets/images/logo.svg" alt="Logo" class="nav-logo-img">
+                <span>ACAMMS</span>
+            </div>
+        </div>
+        <div class="nav-menu-dashboard">
+            <a href="dashboard.html" class="nav-item"><span class="icon">📊</span><span>Dashboard</span></a>
+            <a href="analytics.html" class="nav-item"><span class="icon">📈</span><span>Analytics</span></a>
+            <a href="reports.html" class="nav-item active"><span class="icon">📋</span><span>Reports</span></a>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Report Generation</h1>
+        </div>
+
+        <div class="report-section">
+            <div class="report-card">
+                <h3>Generate Custom Report</h3>
+                <form id="report-form" class="report-form">
+                    <div class="form-group">
+                        <label>Report Type</label>
+                        <select id="report-type" required>
+                            <option value="daily">Daily Report</option>
+                            <option value="weekly">Weekly Report</option>
+                            <option value="monthly">Monthly Report</option>
+                            <option value="custom">Custom Date Range</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date From</label>
+                        <input type="date" id="date-from" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Date To</label>
+                        <input type="date" id="date-to" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Export Format</label>
+                        <select id="export-format">
+                            <option value="pdf">PDF Document</option>
+                            <option value="excel">Excel Spreadsheet</option>
+                            <option value="csv">CSV File</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Generate Report</button>
+                </form>
+            </div>
+
+            <div class="report-card">
+                <h3>Recent Reports</h3>
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Format</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2026-08-08</td>
+                            <td>Daily Report</td>
+                            <td>PDF</td>
+                            <td><a href="#" class="link">Download</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer class="dashboard-footer">
+        <p>ACAMMS v1.0.0 | Report Generation</p>
+    </footer>
+
+    <style>
+        .report-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .report-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .report-form .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .report-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .report-form input,
+        .report-form select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--gray-light);
+            border-radius: var(--border-radius);
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .report-table th,
+        .report-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .link {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .report-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

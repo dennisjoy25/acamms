@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Review - ACAMMS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/images/logo.svg" alt="ACAMMS Logo" class="logo-img">
+                <span class="nav-brand">ACAMMS</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="request-access.html" class="nav-link">Register</a></li>
+                <li><a href="access-policy.html" class="nav-link">Policies</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Share Your Feedback</h1>
+        <p>Help us improve your experience at Dubai Shipbuilding & Engineering</p>
+    </section>
+
+    <!-- Review Form -->
+    <section class="form-section">
+        <div class="form-container">
+            <div class="form-wrapper">
+                <h2>Visitor Feedback Form</h2>
+                <p class="form-subtitle">Your feedback is valuable and helps us serve you better. Please take 2 minutes to complete this form.</p>
+
+                <form id="review-form" class="review-form">
+                    <!-- Reference Number -->
+                    <div class="form-group">
+                        <label for="reference">Reference Number (Optional)</label>
+                        <input type="text" id="reference" name="reference" placeholder="e.g., DSBE-20260808-142530-0001">
+                        <p class="form-hint">Enter your visitor reference number if you have one</p>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="your.email@company.com">
+                        <p class="form-hint">Optional - to receive follow-up responses</p>
+                    </div>
+
+                    <!-- Star Ratings -->
+                    <div class="ratings-section">
+                        <h3>Please rate your experience</h3>
+
+                        <div class="rating-group">
+                            <label>Overall Experience</label>
+                            <div class="star-rating" id="overall-rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="rating-overall" name="rating_overall">
+                        </div>
+
+                        <div class="rating-group">
+                            <label>Facilities & Cleanliness</label>
+                            <div class="star-rating" id="facilities-rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="rating-facilities" name="rating_facilities">
+                        </div>
+
+                        <div class="rating-group">
+                            <label>Safety & Security</label>
+                            <div class="star-rating" id="safety-rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="rating-safety" name="rating_safety">
+                        </div>
+
+                        <div class="rating-group">
+                            <label>Staff Professionalism</label>
+                            <div class="star-rating" id="staff-rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="rating-staff" name="rating_staff">
+                        </div>
+
+                        <div class="rating-group">
+                            <label>Registration Process</label>
+                            <div class="star-rating" id="process-rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="rating-process" name="rating_process">
+                        </div>
+
+                        <div class="rating-group">
+                            <label>Communication & Clarity</label>
+                            <div class="star-rating" id="communication-rating">
+                                <span class="star" data-value="1">★</span>
+                                <span class="star" data-value="2">★</span>
+                                <span class="star" data-value="3">★</span>
+                                <span class="star" data-value="4">★</span>
+                                <span class="star" data-value="5">★</span>
+                            </div>
+                            <input type="hidden" id="rating-communication" name="rating_communication">
+                        </div>
+                    </div>
+
+                    <!-- Comments -->
+                    <div class="form-group">
+                        <label for="comments">Additional Comments</label>
+                        <textarea id="comments" name="comments" rows="5" placeholder="Share your thoughts, suggestions, or concerns... (Max 2000 characters)" maxlength="2000"></textarea>
+                        <p class="char-count"><span id="char-count">0</span>/2000</p>
+                    </div>
+
+                    <!-- Submit -->
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">Submit Feedback</button>
+                        <a href="index.html" class="btn btn-secondary btn-large">Back to Home</a>
+                    </div>
+
+                    <div id="loading" class="loading hidden">
+                        <div class="spinner"></div>
+                        <p>Submitting your feedback...</p>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="success-message" class="success-message hidden">
+                    <div class="success-content">
+                        <div class="success-icon">✓</div>
+                        <h2>Thank You!</h2>
+                        <p>Your feedback has been submitted successfully.</p>
+                        <p>We appreciate you taking the time to help us improve our services.</p>
+                        <a href="index.html" class="btn btn-primary">Return to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Feedback Matters -->
+    <section class="info-section">
+        <div class="info-container">
+            <h2>Why Your Feedback Matters</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>📊 Continuous Improvement</h3>
+                    <p>Your feedback directly influences our service enhancements</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Better Experience</h3>
+                    <p>We use your insights to optimize the visitor experience</p>
+                </div>
+                <div class="info-card">
+                    <h3>🔊 Your Voice</h3>
+                    <p>Every comment helps shape the future of our facilities</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dubai Shipbuilding & Engineering</h3>
+                <p>Al Jadaf, Dubai, UAE</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Phone: <a href="tel:+97145865200">+971 4 586 5200</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="access-policy.html">Policies</a></li>
+                    <li><a href="login.html">Staff Login</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dubai Shipbuilding & Engineering LLC. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <style>
+        .form-subtitle {
+            text-align: center;
+            color: var(--gray);
+            margin-bottom: 2rem;
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+        }
+
+        .ratings-section {
+            margin: 2rem 0;
+            padding: 2rem;
+            background-color: var(--gray-lighter);
+            border-radius: var(--border-radius);
+        }
+
+        .ratings-section h3 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .rating-group {
+            margin-bottom: 2rem;
+        }
+
+        .rating-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .rating-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--dark);
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .star {
+            font-size: 2rem;
+            color: var(--gray-light);
+            cursor: pointer;
+            transition: all var(--transition);
+        }
+
+        .star:hover,
+        .star.active {
+            color: var(--warning);
+            transform: scale(1.2);
+        }
+
+        .char-count {
+            font-size: 0.85rem;
+            color: var(--gray);
+            text-align: right;
+            margin-top: 0.25rem;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .form-actions .btn {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .info-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            border-top: 4px solid var(--secondary);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+
+            .star-rating {
+                justify-content: flex-start;
+            }
+        }
+    </style>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/review.js"></script>
+</body>
+</html>

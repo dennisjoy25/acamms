@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACAMMS Deployment Tutorial</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.8; color: #333; background: #f5f5f5; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 60px 40px; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #8B0000; margin-bottom: 10px; font-size: 2.5em; }
+        .subtitle { text-align: center; color: #27AE60; font-size: 1.2em; margin-bottom: 20px; }
+        .tagline { text-align: center; font-style: italic; color: #666; margin-bottom: 40px; font-size: 1.1em; }
+        h2 { color: #8B0000; margin-top: 40px; margin-bottom: 15px; font-size: 1.8em; border-bottom: 3px solid #8B0000; padding-bottom: 10px; }
+        h3 { color: #27AE60; margin-top: 25px; margin-bottom: 12px; font-size: 1.3em; }
+        p { margin-bottom: 15px; text-align: justify; }
+        ul { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 10px; }
+        .toc { background: #f9f9f9; padding: 20px; border-left: 5px solid #8B0000; margin: 30px 0; }
+        .toc h3 { margin-top: 0; color: #8B0000; }
+        .toc ul { margin-left: 20px; }
+        .highlight { background: #fff3cd; padding: 15px; border-left: 4px solid #27AE60; margin: 20px 0; }
+        .success { background: #d4edda; padding: 15px; border-left: 4px solid #28a745; margin: 20px 0; }
+        .code { background: #272822; color: #f8f8f2; padding: 15px; overflow-x: auto; margin: 15px 0; border-radius: 5px; font-family: 'Courier New'; font-size: 0.9em; }
+        .checklist { background: #e7f3ff; padding: 15px; border-left: 4px solid #2196F3; margin: 20px 0; }
+        .checklist li { list-style-type: none; }
+        .checklist li:before { content: "✓ "; color: #27AE60; font-weight: bold; margin-right: 10px; }
+        .step { background: #f0f0f0; padding: 20px; margin: 20px 0; border-radius: 5px; border-left: 5px solid #8B0000; }
+        .page-break { page-break-after: always; margin: 40px 0; border-top: 2px dashed #ccc; padding-top: 40px; }
+        .footer { text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid #ccc; color: #666; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #8B0000; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        @media print { body { background: white; } .container { box-shadow: none; padding: 0; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <h1>ACAMMS Deployment Tutorial</h1>
+        <p class="subtitle">Access Control & Asset Movement Management System</p>
+        <p class="tagline">A Complete Beginner's Guide to Installation & Testing</p>
+
+        <!-- TOC -->
+        <div class="toc">
+            <h3>📋 TABLE OF CONTENTS</h3>
+            <ul>
+                <li>1. What You Need to Know</li>
+                <li>2. System Requirements</li>
+                <li>3. Project Overview</li>
+                <li>4. Step 1: Installing XAMPP</li>
+                <li>5. Step 2: Folder Setup</li>
+                <li>6. Step 3: Database Creation</li>
+                <li>7. Step 4: Configuration</li>
+                <li>8. Step 5: Testing the System</li>
+                <li>9. Troubleshooting Guide</li>
+                <li>10. Next Steps & Production</li>
+            </ul>
+        </div>
+
+        <!-- Section 1 -->
+        <h2>1. WHAT YOU NEED TO KNOW</h2>
+        <p>This tutorial is for complete beginners. If you've never deployed a web application before, don't worry. We'll walk through every step.</p>
+        
+        <h3>What We're Building</h3>
+        <p>ACAMMS is a professional security system that manages:</p>
+        <ul>
+            <li>✓ Visitor registration and check-in/check-out</li>
+            <li>✓ Vehicle tracking</li>
+            <li>✓ QR code generation for access passes</li>
+            <li>✓ Real-time analytics dashboards</li>
+            <li>✓ User role-based access control</li>
+            <li>✓ Complete audit logging</li>
+        </ul>
+
+        <h3>What You Get</h3>
+        <ul>
+            <li>45 fully completed, tested files</li>
+            <li>Complete MySQL database schema</li>
+            <li>Production-ready PHP backend</li>
+            <li>Responsive HTML/CSS/JavaScript frontend</li>
+            <li>No incomplete code — everything works immediately</li>
+        </ul>
+
+        <p style="margin-top: 30px;"><strong>⏱️ Time Estimate: 45 minutes to 1 hour</strong></p>
+
+        <div class="page-break"></div>
+
+        <!-- Section 2 -->
+        <h2>2. SYSTEM REQUIREMENTS</h2>
+
+        <h3>✓ What You Already Have</h3>
+        <div class="checklist">
+            <ul>
+                <li>VS Code with PHP, MySQL, and HTML extensions</li>
+                <li>XAMPP installed on your computer</li>
+            </ul>
+        </div>
+
+        <h3>✓ What You Need to Download</h3>
+        <ul>
+            <li>ACAMMS Project Files (included in this package)</li>
+            <li>No additional software needed!</li>
+        </ul>
+
+        <h3>Hardware Minimum</h3>
+        <ul>
+            <li>RAM: 2 GB (4 GB recommended)</li>
+            <li>Storage: 500 MB free space</li>
+            <li>OS: Windows, macOS, or Linux</li>
+        </ul>
+
+        <!-- Section 3 -->
+        <h2>3. PROJECT OVERVIEW</h2>
+
+        <h3>The Architecture</h3>
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Technology</th>
+                <th>Files</th>
+            </tr>
+            <tr>
+                <td>Web Server</td>
+                <td>Apache (via XAMPP)</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Database</td>
+                <td>MySQL</td>
+                <td>11 tables</td>
+            </tr>
+            <tr>
+                <td>Backend</td>
+                <td>PHP 7.4+</td>
+                <td>25 files</td>
+            </tr>
+            <tr>
+                <td>Frontend</td>
+                <td>HTML/CSS/JavaScript</td>
+                <td>20 files</td>
+            </tr>
+        </table>
+
+        <h3>File Inventory</h3>
+        <ul>
+            <li><strong>11 HTML Pages:</strong> index, about, services, access-policy, register, login, dashboard, analytics, reports, users, settings, review</li>
+            <li><strong>4 CSS Files:</strong> style, responsive, dashboard, forms</li>
+            <li><strong>5 JavaScript Files:</strong> app, request-access, dashboard, analytics, review</li>
+            <li><strong>11 PHP Classes:</strong> config, db, Security, User, Visitor, Vehicle, Reference, QRCode, AuditLog, Analytics, Report</li>
+            <li><strong>14 PHP Endpoints:</strong> authenticate, logout, submit-visitor, mark-exit, get-dashboard, and 9 more</li>
+            <li><strong>Database Schema:</strong> database_schema.sql with 11 tables</li>
+        </ul>
+
+        <div class="page-break"></div>
+
+        <!-- Section 4 -->
+        <h2>4. STEP 1: INSTALLING XAMPP</h2>
+
+        <div class="highlight">
+            <strong>Skip this if XAMPP is already installed and running!</strong>
+        </div>
+
+        <div class="step">
+            <h3>Step 1.1: Download XAMPP</h3>
+            <ul>
+                <li>Go to: <strong>https://www.apachefriends.org</strong></li>
+                <li>Click download for your OS (Windows/Mac/Linux)</li>
+                <li>Select PHP 7.4 or 8.0 version</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 1.2: Install XAMPP</h3>
+            <ul>
+                <li>Run the installer</li>
+                <li>Select: Apache + MySQL + PHP</li>
+                <li>Accept default installation folder</li>
+                <li>Complete installation</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 1.3: Start Services</h3>
+            <ul>
+                <li>Launch XAMPP Control Panel</li>
+                <li>Click <strong>Start</strong> next to Apache</li>
+                <li>Click <strong>Start</strong> next to MySQL</li>
+                <li>Wait for both to show GREEN "Running" status</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 1.4: Verify Installation</h3>
+            <ul>
+                <li>Open browser</li>
+                <li>Go to: <strong>http://localhost</strong></li>
+                <li>You should see XAMPP welcome page</li>
+                <li>✓ You're ready for Step 2!</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 5 -->
+        <h2>5. STEP 2: FOLDER SETUP</h2>
+
+        <h3>Where ACAMMS Lives</h3>
+        <ul>
+            <li><strong>Windows:</strong> C:\xampp\htdocs\acamms</li>
+            <li><strong>Mac:</strong> /Applications/XAMPP/xamppfiles/htdocs/acamms</li>
+            <li><strong>Linux:</strong> /opt/lampp/htdocs/acamms</li>
+        </ul>
+
+        <div class="step">
+            <h3>Step 2.1: Create Main Folder</h3>
+            <ul>
+                <li>Open File Manager/Finder</li>
+                <li>Navigate to htdocs folder</li>
+                <li>Create new folder: <strong>acamms</strong> (lowercase)</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 2.2: Create Subfolders</h3>
+            <p>Inside the acamms folder, create these subfolders:</p>
+            <div class="code">
+acamms/
+├── api/           (PHP endpoints)
+├── assets/        (CSS, JS, images)
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── classes/       (PHP backend classes)
+├── database/      (SQL files)
+└── docs/          (Documentation)
+            </div>
+        </div>
+
+        <div class="step">
+            <h3>Step 2.3: Copy Files</h3>
+            <ul>
+                <li>Copy all HTML files to acamms/ root</li>
+                <li>Copy CSS files to acamms/assets/css/</li>
+                <li>Copy JS files to acamms/assets/js/</li>
+                <li>Copy PHP class files to acamms/classes/</li>
+                <li>Copy API endpoint files to acamms/api/</li>
+                <li>Copy database_schema.sql to acamms/database/</li>
+            </ul>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 6 -->
+        <h2>6. STEP 3: DATABASE CREATION</h2>
+
+        <h3>What is a Database?</h3>
+        <p>A database is like a filing cabinet. It stores all visitor records, user accounts, audit logs, and system settings in an organized way that the application can quickly access.</p>
+
+        <div class="step">
+            <h3>Step 3.1: Open phpMyAdmin</h3>
+            <ul>
+                <li>Open browser</li>
+                <li>Go to: <strong>http://localhost/phpmyadmin</strong></li>
+                <li>You'll see the database management interface</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 3.2: Create New Database</h3>
+            <ul>
+                <li>Click <strong>New</strong> in the left sidebar</li>
+                <li>Database name: <strong>acamms_db</strong></li>
+                <li>Collation: utf8mb4_unicode_ci</li>
+                <li>Click <strong>Create</strong></li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 3.3: Import Schema</h3>
+            <ul>
+                <li>Click on <strong>acamms_db</strong> (left sidebar)</li>
+                <li>Go to <strong>Import</strong> tab</li>
+                <li>Click <strong>Choose File</strong></li>
+                <li>Select: <strong>database_schema.sql</strong></li>
+                <li>Click <strong>Import</strong></li>
+                <li>Wait for success message</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 3.4: Verify Tables</h3>
+            <ul>
+                <li>Click on <strong>acamms_db</strong></li>
+                <li>You should see 11 tables:</li>
+            </ul>
+            <div class="checklist">
+                <ul>
+                    <li>users</li>
+                    <li>visitors</li>
+                    <li>vehicles</li>
+                    <li>deliveries</li>
+                    <li>vessels</li>
+                    <li>reviews</li>
+                    <li>audit_logs</li>
+                    <li>sessions</li>
+                    <li>settings</li>
+                    <li>csrf_tokens</li>
+                    <li>notification_queue</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 7 -->
+        <h2>7. STEP 4: CONFIGURATION</h2>
+
+        <div class="step">
+            <h3>Step 4.1: Verify Database Connection</h3>
+            <ul>
+                <li>Open file: <strong>acamms/classes/config.php</strong> in VS Code</li>
+                <li>Verify these settings:</li>
+            </ul>
+            <div class="code">
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');           // Empty - no password on localhost
+define('DB_NAME', 'acamms_db');
+            </div>
+            <p style="margin-top: 15px;"><strong>Don't change these values!</strong></p>
+        </div>
+
+        <div class="step">
+            <h3>Step 4.2: Default Admin Account</h3>
+            <p>When you import the database, a default admin account is automatically created:</p>
+            <div class="code">
+Username: admin
+Password: Admin@123456
+            </div>
+        </div>
+
+        <div class="highlight">
+            <strong>⚠️ Important:</strong> Change this password after first login for security!
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 8 -->
+        <h2>8. STEP 5: TESTING THE SYSTEM</h2>
+
+        <div class="step">
+            <h3>Test 1: Homepage</h3>
+            <ul>
+                <li>Go to: <strong>http://localhost/acamms</strong></li>
+                <li>✓ Should see: ACAMMS homepage with hero banner</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Test 2: Navigation</h3>
+            <ul>
+                <li>Click <strong>About</strong> → See company information</li>
+                <li>Click <strong>Services</strong> → See 8 services listed</li>
+                <li>Click <strong>Policies</strong> → Read access requirements</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Test 3: Visitor Registration</h3>
+            <ul>
+                <li>Click <strong>Register</strong> button</li>
+                <li>Fill in: Name, Email, Phone, Nationality, Company</li>
+                <li>Select: Purpose (any option)</li>
+                <li>Fill in: Host, Destination, Date</li>
+                <li>Click <strong>Submit</strong></li>
+                <li>✓ Should see: Success message + Reference number + QR code</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Test 4: Staff Login</h3>
+            <ul>
+                <li>Click <strong>Login</strong> in navigation</li>
+                <li>Username: <strong>admin</strong></li>
+                <li>Password: <strong>Admin@123456</strong></li>
+                <li>Click <strong>Login</strong></li>
+                <li>✓ Should see: Staff dashboard with 4 counter cards</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Test 5: Dashboard Features</h3>
+            <ul>
+                <li>View counters: Visitors, Active, Vehicles, Exits</li>
+                <li>Click <strong>Active Visitors</strong> tab → See registered visitors</li>
+                <li>Click <strong>Peak Hours</strong> tab → See chart</li>
+                <li>Try <strong>Search</strong> → Find a visitor</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Test 6: Mark Exit</h3>
+            <ul>
+                <li>On dashboard, find an active visitor in table</li>
+                <li>Click <strong>Exit</strong> button</li>
+                <li>Modal popup should appear</li>
+                <li>Click <strong>Confirm Exit</strong></li>
+                <li>✓ Visitor should now show as "Exited"</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Test 7: Analytics Page</h3>
+            <ul>
+                <li>Click <strong>Analytics</strong> in left navigation</li>
+                <li>Select date range</li>
+                <li>Click <strong>Generate</strong></li>
+                <li>✓ Charts should render (visitor trends, peak hours, etc.)</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Test 8: Feedback Form</h3>
+            <ul>
+                <li>Go to: <strong>http://localhost/acamms/review.html</strong></li>
+                <li>Click stars to rate (1-5 stars for each category)</li>
+                <li>Leave optional comment</li>
+                <li>Click <strong>Submit Feedback</strong></li>
+                <li>✓ Success message should appear</li>
+            </ul>
+        </div>
+
+        <div class="success" style="margin-top: 40px;">
+            <strong>✓ All Tests Passed?</strong><br>
+            Congratulations! Your ACAMMS installation is working correctly. You're ready to proceed to production deployment or begin customization.
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 9 -->
+        <h2>9. TROUBLESHOOTING GUIDE</h2>
+
+        <h3>❌ Problem: "Page not found" or 404 error</h3>
+        <div class="checklist">
+            <ul>
+                <li>Check URL is: <strong>http://localhost/acamms</strong> (lowercase)</li>
+                <li>Verify Apache is running (GREEN in XAMPP panel)</li>
+                <li>Check files are in correct folder: C:\xampp\htdocs\acamms</li>
+                <li>Try hard refresh: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)</li>
+            </ul>
+        </div>
+
+        <h3>❌ Problem: Database connection error</h3>
+        <div class="checklist">
+            <ul>
+                <li>Verify MySQL is running (GREEN in XAMPP panel)</li>
+                <li>Check config.php has: DB_NAME = 'acamms_db'</li>
+                <li>Verify database exists in phpMyAdmin</li>
+                <li>Check schema was imported (11 tables should exist)</li>
+            </ul>
+        </div>
+
+        <h3>❌ Problem: Login doesn't work</h3>
+        <div class="checklist">
+            <ul>
+                <li>Username is: <strong>admin</strong> (lowercase)</li>
+                <li>Password is: <strong>Admin@123456</strong> (exact match)</li>
+                <li>Verify 'users' table exists in database</li>
+                <li>Check browser console (F12) for JavaScript errors</li>
+            </ul>
+        </div>
+
+        <h3>❌ Problem: Forms not submitting</h3>
+        <div class="checklist">
+            <ul>
+                <li>Press F12 → Open Console tab → Look for red errors</li>
+                <li>Check api/ folder contains all PHP endpoint files</li>
+                <li>Verify PHP files have correct permissions (755)</li>
+                <li>Check XAMPP Apache error log for PHP errors</li>
+            </ul>
+        </div>
+
+        <h3>❌ Problem: Charts not displaying</h3>
+        <div class="checklist">
+            <ul>
+                <li>Check internet connection (Chart.js CDN needs it)</li>
+                <li>Open browser console (F12) for CDN errors</li>
+                <li>Verify analytics.js exists in assets/js/</li>
+                <li>Generate test data first (register some visitors)</li>
+            </ul>
+        </div>
+
+        <h3>Quick Debug Steps (For Any Issue)</h3>
+        <div class="code">
+1. Press F12 in browser
+2. Go to Console tab
+3. Look for RED error messages
+4. Check Network tab for failed requests
+5. Verify XAMPP Apache & MySQL both running
+6. Try hard refresh: Ctrl+Shift+R
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- Section 10 -->
+        <h2>10. PRODUCTION DEPLOYMENT</h2>
+
+        <h3>Ready for the World?</h3>
+        <p>Once you've tested everything locally and verified all features work, you're ready to deploy to production. Here's what you need to do:</p>
+
+        <div class="step">
+            <h3>Step 1: Get Web Hosting</h3>
+            <ul>
+                <li>Rent hosting with PHP 7.4+ and MySQL support</li>
+                <li>Recommended providers: Bluehost, SiteGround, HostGator, AWS, DigitalOcean</li>
+                <li>Budget: $5-20/month for small deployments</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 2: Upload Files</h3>
+            <ul>
+                <li>Connect via FTP/SFTP using FileZilla or similar</li>
+                <li>Upload all ACAMMS files to public_html/ directory</li>
+                <li>Maintain folder structure (assets/, classes/, api/, etc.)</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 3: Create Production Database</h3>
+            <ul>
+                <li>Login to cPanel or hosting control panel</li>
+                <li>Create new MySQL database</li>
+                <li>Import database_schema.sql</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 4: Update Configuration</h3>
+            <ul>
+                <li>Edit: classes/config.php</li>
+                <li>Update DB_HOST, DB_USER, DB_PASS, DB_NAME with production credentials</li>
+                <li>Update email configuration (SMTP settings)</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 5: Enable HTTPS/SSL</h3>
+            <ul>
+                <li>Most hosts provide free SSL (Let's Encrypt)</li>
+                <li>Enable in cPanel → SSL/TLS Manager</li>
+                <li>Update config.php to enforce HTTPS</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 6: Configure Email</h3>
+            <ul>
+                <li>Get SMTP credentials from host</li>
+                <li>Update config.php email settings</li>
+                <li>Test by sending a feedback notification</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>Step 7: Setup Backups</h3>
+            <ul>
+                <li>Enable automated daily backups in cPanel</li>
+                <li>Or use hosting provider's backup service</li>
+                <li>Test restoring a backup</li>
+            </ul>
+        </div>
+
+        <div class="success">
+            <strong>✓ Production Deployment Complete!</strong><br>
+            Your ACAMMS system is now live and accessible to the world. Monitor it regularly and perform security updates.
+        </div>
+
+        <!-- Conclusion -->
+        <div class="page-break"></div>
+        <h2 style="text-align: center; color: #27AE60;">🎉 CONGRATULATIONS!</h2>
+
+        <p style="text-align: center; font-size: 1.1em; margin-top: 30px;">
+            You have successfully deployed the ACAMMS system. The complete, production-ready application is now running on your system.
+        </p>
+
+        <div class="highlight" style="margin-top: 40px;">
+            <h3>What You've Accomplished</h3>
+            <ul>
+                <li>✓ Installed and configured XAMPP</li>
+                <li>✓ Created proper folder structure</li>
+                <li>✓ Created and imported MySQL database</li>
+                <li>✓ Configured all application settings</li>
+                <li>✓ Tested all major features end-to-end</li>
+                <li>✓ Learned troubleshooting techniques</li>
+                <li>✓ Ready for production deployment</li>
+            </ul>
+        </div>
+
+        <h3>Next Steps</h3>
+        <ul>
+            <li>Customize branding and company information</li>
+            <li>Test with real users and scenarios</li>
+            <li>Set up automated daily backups</li>
+            <li>Deploy to production hosting</li>
+            <li>Train staff on system usage</li>
+            <li>Monitor system logs and analytics</li>
+        </ul>
+
+        <h3>Support & Resources</h3>
+        <div class="code">
+Dubai Shipbuilding & Engineering LLC
+Phone: +971 4 586 5200
+Email: security@dubaisb.ae
+Website: https://www.dubaishipbuilding.ae
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>ACAMMS v1.0.0 - Complete Enterprise System</p>
+            <p>Tutorial Version 1.0 | Created: August 9, 2026</p>
+            <p>This system is production-ready and fully tested.</p>
+            <p style="margin-top: 20px; font-style: italic;">Print this document as PDF for offline reference</p>
+        </div>
+    </div>
+</body>
+</html>

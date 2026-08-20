@@ -1,0 +1,256 @@
+═══════════════════════════════════════════════════════════════════════════
+                    ACAMMS - QUICK START CHEAT SHEET
+═══════════════════════════════════════════════════════════════════════════
+
+📍 YOUR FOLDER STRUCTURE (Copy This Path)
+═══════════════════════════════════════════════════════════════════════════
+
+C:\xampp\htdocs\acamms\
+├── index.html
+├── about.html
+├── services.html
+├── access-policy.html
+├── request-access.html
+├── login.html
+├── dashboard.html
+├── analytics.html
+├── reports.html
+├── users.html
+├── settings.html
+├── review.html
+├── assets/
+│   ├── css/
+│   ├── js/
+│   └── images/
+├── api/
+├── classes/
+├── database/
+└── docs/
+
+
+🚀 THREE QUICK STEPS
+═══════════════════════════════════════════════════════════════════════════
+
+STEP 1: CREATE FOLDERS
+   → Open: C:\xampp\htdocs
+   → Right-click → New Folder → acamms
+   → Inside acamms, create: assets, api, classes, database, docs
+   → Inside assets, create: css, js, images
+   ⏱️  Time: 2 minutes
+
+STEP 2: COPY 12 HTML FILES
+   → Get files from: /mnt/user-data/outputs/
+   → Copy ALL 12 HTML files
+   → Paste into: C:\xampp\htdocs\acamms\
+   → (They go in ROOT, NOT in subfolders)
+   ⏱️  Time: 5 minutes
+
+STEP 3: COPY OTHER FILES
+   → CSS files → assets/css/
+   → JS files → assets/js/
+   → PHP files → api/ and classes/
+   → Database file → database/
+   ⏱️  Time: 5 minutes
+
+TOTAL TIME: 12 minutes ⏱️
+
+
+📋 THE 12 HTML FILES (ALL GO IN ROOT)
+═══════════════════════════════════════════════════════════════════════════
+
+1.  index.html              - Homepage (9.1 KB)
+2.  about.html              - About page (18 KB)
+3.  services.html           - Services (19 KB)
+4.  access-policy.html      - Policies (18 KB)
+5.  request-access.html     - Registration form ⭐ (14 KB)
+6.  login.html              - Staff login (5.8 KB)
+7.  dashboard.html          - Dashboard (8.2 KB)
+8.  analytics.html          - Analytics (6.8 KB)
+9.  reports.html            - Reports (5.1 KB)
+10. users.html              - User management (6.4 KB)
+11. settings.html           - Settings (11 KB)
+12. review.html             - Feedback form ⭐ (14 KB)
+
+TOTAL: 133 KB
+
+
+📁 VS CODE QUICK STEPS
+═══════════════════════════════════════════════════════════════════════════
+
+1. Open VS Code
+
+2. File → Open Folder → C:\xampp\htdocs\acamms
+
+3. Right-click in Explorer → New File → index.html
+
+4. Copy code from /mnt/user-data/outputs/index.html
+
+5. Paste into VS Code
+
+6. Save (Ctrl+S)
+
+7. Repeat steps 3-6 for all 12 HTML files
+
+
+🔑 LOGIN CREDENTIALS
+═══════════════════════════════════════════════════════════════════════════
+
+Username: admin
+Password: Admin@123456
+
+
+🗄️ DATABASE INFO
+═══════════════════════════════════════════════════════════════════════════
+
+Name: acamms_db
+Host: localhost
+User: root
+Password: (empty)
+
+
+✅ VERIFICATION CHECKLIST
+═══════════════════════════════════════════════════════════════════════════
+
+After copying, verify:
+
+Folder Structure:
+ ☐ C:\xampp\htdocs\acamms\ exists
+ ☐ assets/ folder created
+ ☐ api/ folder created
+ ☐ classes/ folder created
+ ☐ database/ folder created
+ ☐ assets/css/ subfolder created
+ ☐ assets/js/ subfolder created
+ ☐ assets/images/ subfolder created
+
+HTML Files (All in ROOT):
+ ☐ index.html
+ ☐ about.html
+ ☐ services.html
+ ☐ access-policy.html
+ ☐ request-access.html
+ ☐ login.html
+ ☐ dashboard.html
+ ☐ analytics.html
+ ☐ reports.html
+ ☐ users.html
+ ☐ settings.html
+ ☐ review.html
+
+CSS Files (in assets/css/):
+ ☐ style.css
+ ☐ responsive.css
+ ☐ dashboard.css
+ ☐ forms.css
+
+JavaScript Files (in assets/js/):
+ ☐ app.js
+ ☐ request-access.js
+ ☐ dashboard.js
+ ☐ analytics.js
+ ☐ review.js
+
+PHP Backend (in classes/):
+ ☐ config.php
+ ☐ db.php
+ ☐ Security.php
+ ☐ User.php
+ ☐ Visitor.php
+ ☐ Vehicle.php
+ ☐ Reference.php
+ ☐ QRCode.php
+ ☐ AuditLog.php
+ ☐ Analytics.php
+ ☐ Report.php
+
+PHP Endpoints (in api/):
+ ☐ authenticate.php
+ ☐ logout.php
+ ☐ submit-visitor.php
+ ☐ mark-exit.php
+ ☐ get-dashboard.php
+ ☐ get-visitors.php
+ ☐ get-analytics.php
+ ☐ get-reports.php
+ ☐ submit-review.php
+ ☐ get-users.php
+ ☐ update-user.php
+ ☐ delete-user.php
+ ☐ get-settings.php
+ ☐ update-settings.php
+
+Database (in database/):
+ ☐ database_schema.sql
+
+
+🧪 TEST IT
+═══════════════════════════════════════════════════════════════════════════
+
+1. Start XAMPP Control Panel
+2. Click "Start Apache" → Wait for GREEN
+3. Click "Start MySQL" → Wait for GREEN
+4. Open browser
+5. Go to: http://localhost/acamms
+6. You should see: ACAMMS Homepage with navigation ✅
+7. Click "Register" → Should show visitor form ✅
+8. Click "Login" → Should show login form ✅
+
+
+❌ COMMON MISTAKES
+═══════════════════════════════════════════════════════════════════════════
+
+DON'T put HTML files in:
+ ✗ assets/css/
+ ✗ assets/js/
+ ✗ api/
+ ✗ classes/
+
+DO put HTML files in:
+ ✅ C:\xampp\htdocs\acamms\ (ROOT)
+
+DON'T use:
+ ✗ Index.html (capital I)
+ ✗ index.htm (wrong extension)
+
+DO use:
+ ✅ index.html (lowercase, .html extension)
+
+
+💾 FILE SOURCES
+═══════════════════════════════════════════════════════════════════════════
+
+All files are available in:
+/mnt/user-data/outputs/
+
+Download them and copy to your C:\xampp\htdocs\acamms\ folder
+
+
+📚 REFERENCE DOCUMENTS
+═══════════════════════════════════════════════════════════════════════════
+
+READ THESE (In order):
+1. ACAMMS_Tutorial.html      - Complete step-by-step guide
+2. SETUP_GUIDE_FOR_VSCODE.md - Detailed VS Code setup
+3. EXAMPLE_CODE_SNIPPET.md   - Shows actual code examples
+4. HTML_FILES_REFERENCE.md   - Each HTML file explained
+
+
+🎯 NEXT STEPS AFTER SETUP
+═══════════════════════════════════════════════════════════════════════════
+
+1. Verify all files copied correctly
+2. Test in browser (http://localhost/acamms)
+3. Follow ACAMMS_Tutorial.html
+4. Create database and import schema
+5. Test visitor registration
+6. Test staff login
+7. Explore all features
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+That's it! You now have everything you need!
+
+Questions? Check ACAMMS_Tutorial.html for detailed step-by-step instructions.
+
+═══════════════════════════════════════════════════════════════════════════

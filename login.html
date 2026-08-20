@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Login - ACAMMS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-logo">
+                <img src="assets/images/logo.svg" alt="ACAMMS Logo" class="logo-large">
+                <h1>ACAMMS</h1>
+                <p>Access Control Management System</p>
+            </div>
+
+            <form id="login-form" class="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required placeholder="Enter your username" autofocus>
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password">
+                    <span class="error-msg"></span>
+                </div>
+
+                <div class="form-group checkbox">
+                    <input type="checkbox" id="remember" name="remember">
+                    <label for="remember">Remember me on this device</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+                    <span id="btn-text">Sign In</span>
+                    <span id="btn-loader" class="loader hidden"></span>
+                </button>
+
+                <div id="error-message" class="alert alert-error hidden"></div>
+                <div id="success-message" class="alert alert-success hidden"></div>
+            </form>
+
+            <div class="login-info">
+                <p><strong>Demo Credentials:</strong></p>
+                <p>Username: <code>admin</code><br>
+                Password: <code>admin123</code></p>
+                <p class="warning">⚠️ Change default password on first login!</p>
+            </div>
+
+            <div class="login-footer">
+                <p><a href="index.html" class="link">← Back to Home</a></p>
+                <p class="text-center">Only authorized personnel</p>
+            </div>
+        </div>
+
+        <div class="login-sidebar">
+            <div class="sidebar-content">
+                <h2>Security Features</h2>
+                <ul class="features-list">
+                    <li>✓ Role-based Access Control</li>
+                    <li>✓ Real-time Visitor Tracking</li>
+                    <li>✓ Secure Session Management</li>
+                    <li>✓ Comprehensive Audit Logging</li>
+                    <li>✓ CSRF & XSS Protection</li>
+                    <li>✓ 30-minute Auto Logout</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+        document.getElementById('login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const loginBtn = document.getElementById('login-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnLoader = document.getElementById('btn-loader');
+            const errorMsg = document.getElementById('error-message');
+            const successMsg = document.getElementById('success-message');
+
+            // Clear messages
+            errorMsg.classList.add('hidden');
+            successMsg.classList.add('hidden');
+
+            // Show loading
+            loginBtn.disabled = true;
+            btnText.classList.add('hidden');
+            btnLoader.classList.remove('hidden');
+
+            try {
+                const response = await fetch('authenticate.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    successMsg.textContent = 'Login successful! Redirecting...';
+                    successMsg.classList.remove('hidden');
+                    
+                    // Store session data
+                    sessionStorage.setItem('user_id', data.data.id);
+                    sessionStorage.setItem('username', data.data.username);
+                    sessionStorage.setItem('role', data.data.role);
+                    sessionStorage.setItem('csrf_token', data.data.csrf_token);
+
+                    // Redirect based on role
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1000);
+                } else {
+                    errorMsg.textContent = data.message || 'Login failed. Please try again.';
+                    errorMsg.classList.remove('hidden');
+                    document.getElementById('password').value = '';
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                errorMsg.textContent = 'An error occurred. Please try again later.';
+                errorMsg.classList.remove('hidden');
+            } finally {
+                // Hide loading
+                loginBtn.disabled = false;
+                btnText.classList.remove('hidden');
+                btnLoader.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>

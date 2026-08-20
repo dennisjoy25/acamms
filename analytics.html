@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics - ACAMMS Dashboard</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-top">
+            <div class="nav-logo">
+                <img src="assets/images/logo.svg" alt="Logo" class="nav-logo-img">
+                <span>ACAMMS</span>
+            </div>
+            <div class="nav-user">
+                <span id="user-name" class="user-name">User</span>
+            </div>
+        </div>
+        <div class="nav-menu-dashboard">
+            <a href="dashboard.html" class="nav-item" data-page="dashboard">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item active" data-page="analytics">
+                <span class="icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="reports.html" class="nav-item" data-page="reports">
+                <span class="icon">📋</span>
+                <span>Reports</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Analytics & Trends</h1>
+            <div class="header-controls">
+                <input type="date" id="date-from" class="filter-select">
+                <input type="date" id="date-to" class="filter-select">
+                <button class="btn btn-small" onclick="loadAnalytics()">Generate</button>
+            </div>
+        </div>
+
+        <!-- Analytics Charts -->
+        <div class="analytics-grid">
+            <!-- Visitor Trends -->
+            <div class="chart-card">
+                <h3>Visitor Trends (Last 30 Days)</h3>
+                <div class="chart-container">
+                    <canvas id="visitorTrendChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Peak Hours -->
+            <div class="chart-card">
+                <h3>Peak Hours Today</h3>
+                <div class="chart-container">
+                    <canvas id="peakHoursChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Purpose Distribution -->
+            <div class="chart-card">
+                <h3>Visit Purpose Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="purposeChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Vehicle Types -->
+            <div class="chart-card">
+                <h3>Vehicle Types</h3>
+                <div class="chart-container">
+                    <canvas id="vehicleChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Top Companies -->
+            <div class="chart-card full-width">
+                <h3>Top 10 Companies by Visits</h3>
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Visits</th>
+                            <th>Percentage</th>
+                        </tr>
+                    </thead>
+                    <tbody id="companies-tbody">
+                        <tr><td colspan="3" class="text-center">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Statistics Summary -->
+        <div class="stats-summary">
+            <div class="stat-box">
+                <span class="stat-label">Total Visitors</span>
+                <span class="stat-value" id="stat-total">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Avg Duration</span>
+                <span class="stat-value" id="stat-duration">0m</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Unique Companies</span>
+                <span class="stat-value" id="stat-companies">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Peak Hour</span>
+                <span class="stat-value" id="stat-peak">-</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>ACAMMS v1.0.0 | Dubai Shipbuilding & Engineering | Analytics Dashboard</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/analytics.js"></script>
+
+    <style>
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-card {
+            background-color: var(--light);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-card.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .chart-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+        }
+
+        .analytics-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .analytics-table th, .analytics-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .analytics-table th {
+            background-color: var(--gray-lighter);
+            font-weight: 600;
+        }
+
+        .analytics-table tbody tr:hover {
+            background-color: var(--gray-lighter);
+        }
+
+        .stats-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--light);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1024px) {
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

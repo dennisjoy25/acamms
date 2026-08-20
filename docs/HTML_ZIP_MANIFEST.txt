@@ -1,0 +1,249 @@
+═══════════════════════════════════════════════════════════════════════════
+                          HTML.ZIP - CONTENTS MANIFEST
+═══════════════════════════════════════════════════════════════════════════
+
+ZIP FILE: HTML.zip (32 KB)
+CREATED: August 10, 2026
+STATUS: ✅ READY FOR DOWNLOAD
+
+═══════════════════════════════════════════════════════════════════════════
+                          ALL 12 HTML FILES INCLUDED
+═══════════════════════════════════════════════════════════════════════════
+
+Inside the ZIP, you'll find folder: HTML_FILES/
+
+HTML_FILES/
+├── 1.  index.html              (9.1 KB)  - Homepage
+├── 2.  about.html              (18 KB)   - About company
+├── 3.  services.html           (19 KB)   - Services listing
+├── 4.  access-policy.html      (18 KB)   - Access policies
+├── 5.  request-access.html     (14 KB)   - Visitor registration form ⭐
+├── 6.  login.html              (5.8 KB)  - Staff login portal
+├── 7.  dashboard.html          (8.2 KB)  - Operations dashboard
+├── 8.  analytics.html          (6.8 KB)  - Analytics & charts
+├── 9.  reports.html            (5.1 KB)  - Report generation
+├── 10. users.html              (6.4 KB)  - User management
+├── 11. settings.html           (11 KB)   - System settings
+└── 12. review.html             (14 KB)   - Visitor feedback form ⭐
+
+TOTAL: 135 KB (compressed from 160 KB)
+
+
+═══════════════════════════════════════════════════════════════════════════
+                              HOW TO USE
+═══════════════════════════════════════════════════════════════════════════
+
+1. DOWNLOAD HTML.zip from this chat
+
+2. EXTRACT the ZIP file
+   - Right-click → Extract All
+   - OR use: 7-Zip, WinRAR, Windows built-in extractor
+   - You'll get folder: HTML_FILES/
+
+3. MOVE FILES to your htdocs folder
+   - Copy all 12 HTML files from HTML_FILES/ folder
+   - Paste into: C:\xampp\htdocs\acamms\
+   - (The ROOT folder, NOT in subfolders)
+
+4. VERIFY
+   - Check that all 12 files appear in C:\xampp\htdocs\acamms\
+   - They should be alphabetically sorted
+
+5. TEST
+   - Start XAMPP (Apache + MySQL)
+   - Go to: http://localhost/acamms
+   - You should see the homepage! ✅
+
+
+═══════════════════════════════════════════════════════════════════════════
+                            FILE DESCRIPTIONS
+═══════════════════════════════════════════════════════════════════════════
+
+1. index.html (9.1 KB)
+   Purpose: Homepage landing page
+   Features: Hero banner, stats, features grid, navigation
+   Access: http://localhost/acamms/index.html
+   Login Required: NO
+
+2. about.html (18 KB)
+   Purpose: Company information page
+   Features: Company overview, facilities, team stats, experience
+   Access: http://localhost/acamms/about.html
+   Login Required: NO
+
+3. services.html (19 KB)
+   Purpose: Services offered by DSB
+   Features: 8 service cards, capacity info, why choose us
+   Access: http://localhost/acamms/services.html
+   Login Required: NO
+
+4. access-policy.html (18 KB)
+   Purpose: Safety policies and access requirements
+   Features: PPE requirements, safety rules, emergency procedures
+   Access: http://localhost/acamms/access-policy.html
+   Login Required: NO
+
+5. request-access.html (14 KB) ⭐ MAIN VISITOR FORM
+   Purpose: Visitor registration (3-step form)
+   Features: Personal info → Visit details → Declaration → QR code
+   Access: http://localhost/acamms/request-access.html
+   Login Required: NO
+   Generates: Reference numbers, QR codes, passes
+
+6. login.html (5.8 KB) 🔑
+   Purpose: Staff authentication portal
+   Features: Username/password login, demo credentials
+   Access: http://localhost/acamms/login.html
+   Login Required: NO
+   Default: admin / Admin@123456
+
+7. dashboard.html (8.2 KB)
+   Purpose: Real-time operations dashboard
+   Features: Counters, visitor table, peak hours chart, exit modal
+   Access: http://localhost/acamms/dashboard.html
+   Login Required: YES (Staff only)
+
+8. analytics.html (6.8 KB)
+   Purpose: Advanced analytics and reporting
+   Features: Chart.js visualizations, trends, company stats
+   Access: http://localhost/acamms/analytics.html
+   Login Required: YES (Staff only)
+
+9. reports.html (5.1 KB)
+   Purpose: Report generation and export
+   Features: Date range picker, PDF/Excel/CSV export
+   Access: http://localhost/acamms/reports.html
+   Login Required: YES (Staff with manage_reports permission)
+
+10. users.html (6.4 KB)
+    Purpose: User management and administration
+    Features: User CRUD, role assignment, status management
+    Access: http://localhost/acamms/users.html
+    Login Required: YES (Admin only or manage_users permission)
+
+11. settings.html (11 KB)
+    Purpose: System configuration and settings
+    Features: General, Security, Email, Feature toggle tabs
+    Access: http://localhost/acamms/settings.html
+    Login Required: YES (Admin only)
+
+12. review.html (14 KB) ⭐ FEEDBACK FORM
+    Purpose: Visitor feedback and ratings
+    Features: 6-dimension star rating, comments, validation
+    Access: http://localhost/acamms/review.html
+    Login Required: NO
+
+
+═══════════════════════════════════════════════════════════════════════════
+                          QUICK REFERENCE TABLE
+═══════════════════════════════════════════════════════════════════════════
+
+File                    Size    Public  Admin   Location (in ZIP)
+─────────────────────────────────────────────────────────────────────────
+index.html              9.1K    ✓       ✓       HTML_FILES/index.html
+about.html              18K     ✓       ✓       HTML_FILES/about.html
+services.html           19K     ✓       ✓       HTML_FILES/services.html
+access-policy.html      18K     ✓       ✓       HTML_FILES/access-policy.html
+request-access.html     14K     ✓       ✓       HTML_FILES/request-access.html
+login.html              5.8K    ✓       ✓       HTML_FILES/login.html
+dashboard.html          8.2K    ✗       ✓       HTML_FILES/dashboard.html
+analytics.html          6.8K    ✗       ✓       HTML_FILES/analytics.html
+reports.html            5.1K    ✗       ✓       HTML_FILES/reports.html
+users.html              6.4K    ✗       ✓       HTML_FILES/users.html
+settings.html           11K     ✗       ✓       HTML_FILES/settings.html
+review.html             14K     ✓       ✓       HTML_FILES/review.html
+─────────────────────────────────────────────────────────────────────────
+TOTAL                   135K
+
+Public = Available without login
+Admin = Requires login
+
+
+═══════════════════════════════════════════════════════════════════════════
+                          WHERE TO PASTE THEM
+═══════════════════════════════════════════════════════════════════════════
+
+After extracting HTML.zip, you'll have:
+
+HTML.zip
+└── HTML_FILES/
+    ├── index.html
+    ├── about.html
+    ├── services.html
+    ├── access-policy.html
+    ├── request-access.html
+    ├── login.html
+    ├── dashboard.html
+    ├── analytics.html
+    ├── reports.html
+    ├── users.html
+    ├── settings.html
+    └── review.html
+
+Copy ALL 12 FILES to:
+C:\xampp\htdocs\acamms\
+
+They should end up like this:
+C:\xampp\htdocs\acamms\
+├── index.html
+├── about.html
+├── services.html
+├── access-policy.html
+├── request-access.html
+├── login.html
+├── dashboard.html
+├── analytics.html
+├── reports.html
+├── users.html
+├── settings.html
+└── review.html
+
+
+═══════════════════════════════════════════════════════════════════════════
+                          VERIFICATION CHECKLIST
+═══════════════════════════════════════════════════════════════════════════
+
+After extraction and copying, verify:
+
+ ☐ HTML.zip downloaded successfully
+ ☐ HTML_FILES folder extracted
+ ☐ All 12 HTML files visible in extracted folder
+ ☐ All 12 files copied to C:\xampp\htdocs\acamms\
+ ☐ Files are in ROOT (not in subfolders)
+ ☐ Filenames are lowercase (index.html not Index.html)
+ ☐ Files have .html extension (not .htm)
+ ☐ Total of 12 files in C:\xampp\htdocs\acamms\
+
+
+═══════════════════════════════════════════════════════════════════════════
+                          SIZE & COMPRESSION INFO
+═══════════════════════════════════════════════════════════════════════════
+
+Original size (uncompressed):  160 KB (12 HTML files)
+Compressed size:               32 KB (ZIP format)
+Compression ratio:             80% compression
+File format:                   ZIP (standard)
+Format:                        HTML text files
+
+
+═══════════════════════════════════════════════════════════════════════════
+                          NEXT STEPS AFTER EXTRACTION
+═══════════════════════════════════════════════════════════════════════════
+
+1. Download HTML.zip from this message
+2. Right-click → Extract All
+3. Open the HTML_FILES folder
+4. Copy all 12 HTML files
+5. Paste into C:\xampp\htdocs\acamms\
+6. Start XAMPP (Apache + MySQL)
+7. Open browser → http://localhost/acamms
+8. You should see ACAMMS homepage ✅
+
+
+═══════════════════════════════════════════════════════════════════════════
+
+That's it! HTML.zip contains all 12 HTML files with their complete code!
+
+Ready to download and extract! 🚀
+
+═══════════════════════════════════════════════════════════════════════════

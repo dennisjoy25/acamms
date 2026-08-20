@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Visitor - ACAMMS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/forms.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/images/logo.svg" alt="ACAMMS Logo" class="logo-img">
+                <span class="nav-brand">ACAMMS</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="services.html" class="nav-link">Services</a></li>
+                <li><a href="request-access.html" class="nav-link active">Register</a></li>
+                <li><a href="access-policy.html" class="nav-link">Policies</a></li>
+                <li><a href="login.html" class="nav-link btn-login">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Register as Visitor</h1>
+        <p>Quick registration to access Dubai Shipbuilding & Engineering facilities</p>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="form-section">
+        <div class="form-container">
+            <div class="form-wrapper">
+                <div class="form-steps">
+                    <div class="step active" data-step="1">
+                        <span class="step-number">1</span>
+                        <span class="step-label">Personal Info</span>
+                    </div>
+                    <div class="step" data-step="2">
+                        <span class="step-number">2</span>
+                        <span class="step-label">Visit Details</span>
+                    </div>
+                    <div class="step" data-step="3">
+                        <span class="step-number">3</span>
+                        <span class="step-label">Confirmation</span>
+                    </div>
+                </div>
+
+                <form id="visitor-form" class="form-main">
+                    <!-- Step 1: Personal Info -->
+                    <div class="form-step active" data-step="1">
+                        <h2>Personal Information</h2>
+                        
+                        <div class="form-group">
+                            <label for="full_name">Full Name *</label>
+                            <input type="text" id="full_name" name="full_name" required placeholder="Enter your full name">
+                            <span class="error-msg"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required placeholder="+971 50 XXX XXXX">
+                                <span class="error-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="your.email@company.com">
+                                <span class="error-msg"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="nationality">Nationality</label>
+                                <input type="text" id="nationality" name="nationality" placeholder="e.g., UAE National, Indian, etc.">
+                            </div>
+                            <div class="form-group">
+                                <label for="company">Company/Organization *</label>
+                                <input type="text" id="company" name="company" required placeholder="Company name">
+                                <span class="error-msg"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" onclick="previousStep()">Back</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Visit Details -->
+                    <div class="form-step" data-step="2">
+                        <h2>Visit Details</h2>
+
+                        <div class="form-group">
+                            <label for="purpose">Purpose of Visit *</label>
+                            <select id="purpose" name="purpose" required>
+                                <option value="">-- Select Purpose --</option>
+                                <option value="meeting">Meeting</option>
+                                <option value="inspection">Inspection</option>
+                                <option value="delivery">Delivery</option>
+                                <option value="collection">Collection</option>
+                                <option value="workshop">Workshop</option>
+                                <option value="slipway_up">Slipway Up Operation</option>
+                                <option value="slipway_down">Slipway Down Operation</option>
+                                <option value="jetty">Jetty Access</option>
+                                <option value="dry_dock">Dry Dock Service</option>
+                                <option value="emergency">Emergency</option>
+                                <option value="maintenance">Maintenance</option>
+                                <option value="training">Training</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <span class="error-msg"></span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="destination">Destination/Department</label>
+                                <input type="text" id="destination" name="destination" placeholder="Where you'll be visiting">
+                            </div>
+                            <div class="form-group">
+                                <label for="host_employee">Host Employee Name</label>
+                                <input type="text" id="host_employee" name="host_employee" placeholder="Your contact person">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="visit_date">Visit Date *</label>
+                                <input type="date" id="visit_date" name="visit_date" required>
+                                <span class="error-msg"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="expected_duration">Expected Duration (minutes)</label>
+                                <input type="number" id="expected_duration" name="expected_duration" placeholder="e.g., 60" min="1" max="480">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="arrival_mode">Arrival Mode</label>
+                            <select id="arrival_mode" name="arrival_mode">
+                                <option value="">-- Select --</option>
+                                <option value="on_foot">On Foot</option>
+                                <option value="vehicle">Vehicle</option>
+                                <option value="taxi">Taxi/Uber</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" onclick="previousStep()">Back</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Confirmation & Declaration -->
+                    <div class="form-step" data-step="3">
+                        <h2>Declaration & Confirmation</h2>
+
+                        <div class="summary-box">
+                            <h3>Please review your information:</h3>
+                            <div id="form-summary" class="summary-content">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="declaration" name="declaration" required>
+                            <label for="declaration">
+                                I declare that the information provided is true and complete. I understand and accept the 
+                                <a href="access-policy.html" target="_blank">Access Policy and Safety Guidelines</a>.
+                            </label>
+                            <span class="error-msg"></span>
+                        </div>
+
+                        <div class="form-group checkbox">
+                            <input type="checkbox" id="photo_consent" name="photo_consent">
+                            <label for="photo_consent">I consent to photography for safety and security purposes</label>
+                        </div>
+
+                        <div class="form-navigation">
+                            <button type="button" class="btn btn-secondary" onclick="previousStep()">Back</button>
+                            <button type="submit" class="btn btn-success" id="submit-btn">Register & Get Reference</button>
+                        </div>
+
+                        <div id="loading" class="loading hidden">
+                            <div class="spinner"></div>
+                            <p>Processing your registration...</p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Success Message -->
+            <div id="success-message" class="success-message hidden">
+                <div class="success-content">
+                    <div class="success-icon">✓</div>
+                    <h2>Registration Successful!</h2>
+                    
+                    <div class="reference-card">
+                        <p class="reference-label">Your Reference Number:</p>
+                        <p id="ref-number" class="reference-number">DSBE-20260807-142530-0001</p>
+                        <button class="btn btn-small" onclick="copyReference()">Copy Reference</button>
+                    </div>
+
+                    <div id="qr-code-container" class="qr-container">
+                        <!-- QR code will be displayed here -->
+                    </div>
+
+                    <div class="correction-window">
+                        <p><strong>⏱ Correction Window:</strong> You have 1 minute to correct any information</p>
+                        <div id="correction-timer">Time remaining: 1:00</div>
+                    </div>
+
+                    <div class="visitor-info">
+                        <p><strong>Name:</strong> <span id="success-name"></span></p>
+                        <p><strong>Company:</strong> <span id="success-company"></span></p>
+                        <p><strong>Purpose:</strong> <span id="success-purpose"></span></p>
+                        <p><strong>Arrival Time:</strong> <span id="success-time"></span></p>
+                    </div>
+
+                    <div class="success-actions">
+                        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+                        <button class="btn btn-primary" onclick="printReference()">Print Pass</button>
+                        <button class="btn btn-primary" onclick="downloadPass()">Download Pass</button>
+                    </div>
+
+                    <p class="success-note">Please present this reference number or QR code at the gate.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Box -->
+    <section class="info-section">
+        <div class="info-container">
+            <div class="info-box">
+                <h3>Important Information</h3>
+                <ul>
+                    <li>Registration takes approximately 2 minutes</li>
+                    <li>Your unique reference number will be generated instantly</li>
+                    <li>You have 1 minute to correct any information</li>
+                    <li>Present your reference number or QR code at the gate</li>
+                    <li>For more details, review our <a href="access-policy.html">Access Policy</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dubai Shipbuilding & Engineering</h3>
+                <p>Al Jadaf, Dubai, UAE</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Phone: <a href="tel:+97145865200">+971 4 586 5200</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="access-policy.html">Policies</a></li>
+                    <li><a href="login.html">Staff Login</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/request-access.js"></script>
+</body>
+</html>

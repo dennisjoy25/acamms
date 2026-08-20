@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Dashboard - ACAMMS</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/responsive.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+    <!-- Navigation -->
+    <nav class="dashboard-nav">
+        <div class="nav-top">
+            <div class="nav-logo">
+                <img src="assets/images/logo.svg" alt="Logo" class="nav-logo-img">
+                <span>ACAMMS</span>
+            </div>
+            <div class="nav-user">
+                <span id="user-name" class="user-name">Loading...</span>
+                <div class="user-dropdown">
+                    <button id="user-menu-toggle" class="user-menu-toggle">⋮</button>
+                    <div id="user-menu" class="user-menu hidden">
+                        <a href="#" onclick="editProfile()">Profile Settings</a>
+                        <a href="#" onclick="changePassword()">Change Password</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-menu-dashboard">
+            <a href="dashboard.html" class="nav-item active" data-page="dashboard">
+                <span class="icon">📊</span>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-page="visitors" onclick="navigatePage('visitors')">
+                <span class="icon">👥</span>
+                <span>Visitors</span>
+            </a>
+            <a href="#" class="nav-item" data-page="analytics" onclick="navigatePage('analytics')">
+                <span class="icon">📈</span>
+                <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item" data-page="reports" onclick="navigatePage('reports')">
+                <span class="icon">📋</span>
+                <span>Reports</span>
+            </a>
+            <a href="#" class="nav-item" data-page="users" onclick="navigatePage('users')" id="users-link" style="display:none;">
+                <span class="icon">👨</span>
+                <span>Users</span>
+            </a>
+            <a href="#" class="nav-item" data-page="settings" onclick="navigatePage('settings')" id="settings-link" style="display:none;">
+                <span class="icon">⚙️</span>
+                <span>Settings</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="dashboard-container">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <h1>Security Dashboard</h1>
+            <div class="header-controls">
+                <button class="btn btn-small" onclick="refreshDashboard()">🔄 Refresh</button>
+                <span id="last-update" class="last-update">Last updated: now</span>
+            </div>
+        </div>
+
+        <!-- Real-time Counters -->
+        <div class="counters-section">
+            <div class="counter-card primary">
+                <div class="counter-icon">👥</div>
+                <div class="counter-info">
+                    <div class="counter-value" id="counter-visitors">0</div>
+                    <div class="counter-label">Visitors Arrived Today</div>
+                </div>
+            </div>
+
+            <div class="counter-card success">
+                <div class="counter-icon">✓</div>
+                <div class="counter-info">
+                    <div class="counter-value" id="counter-active">0</div>
+                    <div class="counter-label">Currently On-Site</div>
+                </div>
+            </div>
+
+            <div class="counter-card info">
+                <div class="counter-icon">🚗</div>
+                <div class="counter-info">
+                    <div class="counter-value" id="counter-vehicles">0</div>
+                    <div class="counter-label">Vehicles Entered</div>
+                </div>
+            </div>
+
+            <div class="counter-card warning">
+                <div class="counter-icon">🔚</div>
+                <div class="counter-info">
+                    <div class="counter-value" id="counter-exits">0</div>
+                    <div class="counter-label">Total Exits</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Filter -->
+        <div class="search-section">
+            <input type="text" id="search-input" class="search-box" placeholder="Search by reference, name, phone, or company...">
+            <select id="filter-status" class="filter-select">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="exited">Exited</option>
+            </select>
+            <button class="btn btn-small" onclick="performSearch()">Search</button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" onclick="switchTab('active-visitors')">Active Visitors</button>
+            <button class="tab-btn" onclick="switchTab('recent-activities')">Recent Activities</button>
+            <button class="tab-btn" onclick="switchTab('peak-hours')">Peak Hours</button>
+        </div>
+
+        <!-- Active Visitors Table -->
+        <div id="active-visitors" class="tab-content active">
+            <div class="table-container">
+                <table class="visitors-table">
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Name</th>
+                            <th>Company</th>
+                            <th>Purpose</th>
+                            <th>Arrival</th>
+                            <th>Duration</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="visitors-table-body">
+                        <tr><td colspan="7" class="text-center">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Recent Activities -->
+        <div id="recent-activities" class="tab-content">
+            <div class="activities-list">
+                <div id="activities-container">
+                    <p class="text-center">Loading activities...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Peak Hours Chart -->
+        <div id="peak-hours" class="tab-content">
+            <div class="chart-container">
+                <canvas id="peakHoursChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exit Modal -->
+    <div id="exit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Mark Visitor Exit</h2>
+                <button class="modal-close" onclick="closeExitModal()">&times;</button>
+            </div>
+            <form id="exit-form" class="modal-form">
+                <div class="form-group">
+                    <label>Reference Number:</label>
+                    <p id="exit-reference" class="form-value">-</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Visitor Name:</label>
+                    <p id="exit-name" class="form-value">-</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Remarks (Optional):</label>
+                    <textarea id="exit-remarks" placeholder="Any notes about the visit..."></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeExitModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Confirm Exit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p>ACAMMS v1.0.0 | Dubai Shipbuilding & Engineering | Auto-refresh every 30 seconds</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/dashboard.js"></script>
+</body>
+</html>
